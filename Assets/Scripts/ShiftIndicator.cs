@@ -4,6 +4,7 @@ public class ShiftIndicator : MonoBehaviour
 {
     public GameObject targetUI;
     public bool canShift = false;
+    public string Creature;
 
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -14,6 +15,7 @@ public class ShiftIndicator : MonoBehaviour
                 targetUI.SetActive(true);
             }
             canShift = true;
+            Creature = other.gameObject.tag;
         }
     }
 
