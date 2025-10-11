@@ -7,6 +7,7 @@ public class ShapeShift : MonoBehaviour
     public GameObject defaultCreature;
     public GameObject currentCreature;
     public GameObject smallFishPrefab;
+    public GameObject swordFishPrefab;
 
     [Header("Camera & Timer")]
     public CinemachineCamera virtualCamera;
@@ -25,6 +26,12 @@ public class ShapeShift : MonoBehaviour
             if (creatureTag == "SmallFish")
             {
                 ShiftToCreature(smallFishPrefab, spawnPos);
+                timer.remainingTime = 10;
+            }
+            else if (creatureTag == "SwordFish")
+            {
+                ShiftToCreature(swordFishPrefab, spawnPos);
+                timer.remainingTime = 5;
             }
         }
 
@@ -42,7 +49,6 @@ public class ShapeShift : MonoBehaviour
         GameObject newCreature = Instantiate(prefab, spawnPosition, Quaternion.identity);
         TimerObject.SetActive(true);
 
-        timer.remainingTime = 5;
         isShifted = true;
 
         if (virtualCamera != null)

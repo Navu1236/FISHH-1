@@ -81,9 +81,11 @@ MonoBehaviour:
   body: {fileID: 7558248916353862107}
   directionChangeInterval: 1
   rayDistance: 0.5
-  obstacleMask:
-    serializedVersion: 2
+  obstacleLayers:
+  - serializedVersion: 2
     m_Bits: 256
+  - serializedVersion: 2
+    m_Bits: 4194304
 --- !u!70 &1067629950780044760
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

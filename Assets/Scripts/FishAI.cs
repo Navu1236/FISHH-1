@@ -12,8 +12,11 @@ public class FishAI : MonoBehaviour
     [Header("Wandering Settings")]
     public float directionChangeInterval = 2f;
     public float rayDistance = 1.2f;
-    public LayerMask obstacleMask;
 
+    [Tooltip("Add multiple obstacle layers here")]
+    public LayerMask[] obstacleLayers;
+
+    private LayerMask combinedObstacleMask;
     private float targetAngle;
     private float previousAngle;
     private float changeTimer;
@@ -24,6 +27,11 @@ public class FishAI : MonoBehaviour
     {
         if (body != null)
             body.constraints = RigidbodyConstraints2D.FreezeRotation;
+
+        // Combine all specified layer masks into one
+        combinedObstacleMask = 0;
+        foreach (LayerMask mask in obstacleLayers)
+            combinedObstacleMask |= mask;
 
         previousAngle = transform.eulerAngles.z;
         PickRandomDirection();
@@ -40,9 +48,11 @@ public class FishAI : MonoBehaviour
     {
         MoveForward();
     }
+
     void WanderLogic()
     {
         if (front == null) return;
+
         if (avoiding)
         {
             avoidTimer -= Time.deltaTime;
@@ -59,7 +69,7 @@ public class FishAI : MonoBehaviour
             PickRandomDirection();
 
         Vector2 forwardDir = front.right;
-        RaycastHit2D hit = Physics2D.Raycast(front.position, forwardDir, rayDistance, obstacleMask);
+        RaycastHit2D hit = Physics2D.Raycast(front.position, forwardDir, rayDistance, combinedObstacleMask);
 
         if (hit.collider != null)
         {
@@ -71,10 +81,8 @@ public class FishAI : MonoBehaviour
             Vector2 escapeDir = Vector2.Reflect(forwardDir, hit.normal).normalized;
             targetAngle = Mathf.Atan2(escapeDir.y, escapeDir.x) * Mathf.Rad2Deg;
 
-            // Give it a little extra random deviation to avoid straight bouncing
+            // Add some randomness
             targetAngle += Random.Range(-30f, 30f);
-
-            // Immediately face away from the obstacle
             changeTimer = Random.Range(1f, 2f);
         }
 
@@ -87,6 +95,7 @@ public class FishAI : MonoBehaviour
         targetAngle = transform.eulerAngles.z + randomAngleOffset;
         changeTimer = Random.Range(directionChangeInterval * 0.5f, directionChangeInterval);
     }
+
     void HandleRotation()
     {
         Quaternion targetRotation = Quaternion.Euler(0, 0, targetAngle);
@@ -103,6 +112,7 @@ public class FishAI : MonoBehaviour
     void Flip()
     {
         float currentAngle = transform.eulerAngles.z;
+
         if ((previousAngle < 90f && currentAngle >= 90f) ||
             (previousAngle > 90f && currentAngle <= 90f))
             FlipSprite();
@@ -116,12 +126,9 @@ public class FishAI : MonoBehaviour
 
     void FlipSprite()
     {
-        if (visuals != null)
-        {
-            if (visuals == null) return;
-            Vector3 scale = visuals.localScale;
-            scale.y *= -1f;
-            visuals.localScale = scale;
-        }
+        if (visuals == null) return;
+        Vector3 scale = visuals.localScale;
+        scale.y *= -1f;
+        visuals.localScale = scale;
     }
 }

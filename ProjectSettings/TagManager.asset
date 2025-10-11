@@ -5,6 +5,8 @@ TagManager:
   serializedVersion: 3
   tags:
   - SmallFish
+  - Blob
+  - SwordFish
   layers:
   - Default
   - TransparentFX
@@ -26,11 +28,11 @@ TagManager:
   - blobTrigger
   - 
   - 
+  - Danger
   - 
+  - noNpcBoundary
   - 
-  - 
-  - 
-  - 
+  - swordFish
   - 
   - 
   - 
