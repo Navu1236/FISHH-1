@@ -3,34 +3,47 @@ using Unity.Cinemachine;
 
 public class ShapeShift : MonoBehaviour
 {
-    public ShiftIndicator shiftIndicator;
+    [Header("Creature Settings")]
     public GameObject defaultCreature;
     public GameObject currentCreature;
-    public CinemachineCamera virtualCamera;
     public GameObject smallFishPrefab;
+
+    [Header("Camera & Timer")]
+    public CinemachineCamera virtualCamera;
+    public Timer timer;
+    public GameObject TimerObject;
+
+    private bool isShifted = false;
 
     void Update()
     {
-        if (shiftIndicator.canShift && Input.GetKeyDown(KeyCode.E))
+        if (GlobalShiftIndicator.Instance.canShift && Input.GetKeyDown(KeyCode.E))
         {
+            string creatureTag = GlobalShiftIndicator.Instance.Creature;
             Vector3 spawnPos = currentCreature.transform.position;
-            string creatureTag = shiftIndicator.Creature;
 
             if (creatureTag == "SmallFish")
             {
                 ShiftToCreature(smallFishPrefab, spawnPos);
             }
         }
+
+        if (isShifted && timer.remainingTime <= 0)
+        {
+            RevertToDefault();
+        }
     }
 
     void ShiftToCreature(GameObject prefab, Vector3 spawnPosition)
     {
         if (currentCreature != null)
-        {
             Destroy(currentCreature);
-        }
 
         GameObject newCreature = Instantiate(prefab, spawnPosition, Quaternion.identity);
+        TimerObject.SetActive(true);
+
+        timer.remainingTime = 5;
+        isShifted = true;
 
         if (virtualCamera != null)
         {
@@ -39,5 +52,27 @@ public class ShapeShift : MonoBehaviour
         }
 
         currentCreature = newCreature;
+    }
+
+    void RevertToDefault()
+    {
+        if (currentCreature != null)
+        {
+            Vector3 revertPos = currentCreature.transform.position;
+            Destroy(currentCreature);
+
+            GameObject reverted = Instantiate(defaultCreature, revertPos, Quaternion.identity);
+
+            if (virtualCamera != null)
+            {
+                virtualCamera.Follow = reverted.transform;
+                virtualCamera.LookAt = reverted.transform;
+            }
+
+            currentCreature = reverted;
+        }
+
+        TimerObject.SetActive(false);
+        isShifted = false;
     }
 }

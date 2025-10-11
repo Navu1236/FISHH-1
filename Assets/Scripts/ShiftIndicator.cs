@@ -5,7 +5,6 @@ public class ShiftIndicator : MonoBehaviour
     public GameObject targetUI;
     public bool canShift = false;
     public string Creature;
-
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.layer == LayerMask.NameToLayer("Npc"))
