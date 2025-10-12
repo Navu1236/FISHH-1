@@ -47,6 +47,9 @@ MonoBehaviour:
   defaultCreature: {fileID: 3228345681168728093, guid: 95afc735c9fcfa04fbd7cc843daef307, type: 3}
   currentCreature: {fileID: 0}
   smallFishPrefab: {fileID: 8425122092183398475, guid: 1b4f0d4e086e065489e1aa37acb363f5, type: 3}
+  swordFishPrefab: {fileID: 8901541101689058648, guid: afa8ab21412dcd74ea1710d9ddb86277, type: 3}
   virtualCamera: {fileID: 0}
   timer: {fileID: 0}
   TimerObject: {fileID: 0}
+  shapeShiftFX: {fileID: 8300000, guid: eaa12907cc6f87448a90d72ee3ddd55b, type: 3}
+  revertBackFX: {fileID: 8300000, guid: 212d476f428be1a41b80a19df8f9080d, type: 3}

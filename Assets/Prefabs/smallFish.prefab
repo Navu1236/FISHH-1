@@ -133,7 +133,7 @@ GameObject:
   - component: {fileID: 981901711505267594}
   m_Layer: 14
   m_Name: smallFish
-  m_TagString: Untagged
+  m_TagString: CSmallFIsh
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

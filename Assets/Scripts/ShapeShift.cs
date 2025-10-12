@@ -13,6 +13,8 @@ public class ShapeShift : MonoBehaviour
     public CinemachineCamera virtualCamera;
     public Timer timer;
     public GameObject TimerObject;
+    [SerializeField] AudioClip shapeShiftFX;
+    [SerializeField] AudioClip revertBackFX;
 
     private bool isShifted = false;
 
@@ -43,6 +45,7 @@ public class ShapeShift : MonoBehaviour
 
     void ShiftToCreature(GameObject prefab, Vector3 spawnPosition)
     {
+        SoundFXManager.instance.PlaySoundFXClip(shapeShiftFX, transform, 1f);
         if (currentCreature != null)
             Destroy(currentCreature);
 
@@ -62,6 +65,7 @@ public class ShapeShift : MonoBehaviour
 
     void RevertToDefault()
     {
+        SoundFXManager.instance.PlaySoundFXClip(revertBackFX, transform, 1f);
         if (currentCreature != null)
         {
             Vector3 revertPos = currentCreature.transform.position;

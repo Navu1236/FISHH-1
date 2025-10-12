@@ -7,7 +7,7 @@ public class HighCurrentArea : MonoBehaviour
 
     [Header("Current Force Per Creature")]
     public float blobPushForce = 250f;
-    public float smallFishPushForce = 250f;
+    public float smallFishPushForce = 200f;
 
     void OnTriggerStay2D(Collider2D other)
     {
@@ -20,11 +20,10 @@ public class HighCurrentArea : MonoBehaviour
         {
             ApplyCurrentForce(other, smallFishPushForce);
         }
-        // Add more creature types here
-        // else if (other.gameObject.layer == LayerMask.NameToLayer("Fish"))
-        // {
-        //     ApplyCurrentForce(other, fishPushForce);
-        // }
+        else if (other.gameObject.layer == LayerMask.NameToLayer("swordFish"))
+        {
+            ApplyCurrentForce(other, smallFishPushForce);
+        }
     }
 
     void ApplyCurrentForce(Collider2D creature, float force)

@@ -130,10 +130,10 @@ GameObject:
   - component: {fileID: 7577924758908798486}
   - component: {fileID: 1427756129508885109}
   - component: {fileID: 2718330683276372367}
-  - component: {fileID: 2086744985684338905}
+  - component: {fileID: 3499152741530317726}
   m_Layer: 24
   m_Name: swordFish
-  m_TagString: Untagged
+  m_TagString: CSwordFish
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -218,7 +218,7 @@ CapsuleCollider2D:
   m_Offset: {x: -0.048969463, y: -0.0652895}
   m_Size: {x: 1.8922962, y: 0.7932737}
   m_Direction: 1
---- !u!114 &2086744985684338905
+--- !u!114 &3499152741530317726
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -227,7 +227,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 8901541101689058648}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 72fedbc50a4b7eb4ba3e993375692a18, type: 3}
+  m_Script: {fileID: 11500000, guid: c2923249a3e852f4d8ca8b40c3c53d72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   moveSpeed: 5
@@ -237,3 +237,6 @@ MonoBehaviour:
   floatFrequency: 1
   front: {fileID: 8163875278317281721}
   body: {fileID: 1427756129508885109}
+  dashSpeed: 20
+  dashDuration: 0.2
+  dashCooldown: 0
