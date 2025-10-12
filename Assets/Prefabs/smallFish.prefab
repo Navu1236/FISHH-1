@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 5443538302733290868}
   - component: {fileID: 2699503809928101486}
   - component: {fileID: 981901711505267594}
+  - component: {fileID: 7725208662896721609}
   m_Layer: 14
   m_Name: smallFish
   m_TagString: CSmallFIsh
@@ -215,8 +216,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.03641684, y: -0.004101907}
-  m_Size: {x: 2.279219, y: 1.1316643}
+  m_Offset: {x: -0.028547624, y: -0.0016963623}
+  m_Size: {x: 2.5439088, y: 1.2519864}
   m_Direction: 1
 --- !u!114 &981901711505267594
 MonoBehaviour:
@@ -233,7 +234,23 @@ MonoBehaviour:
   moveSpeed: 5
   rotationSpeed: 10
   visuals: {fileID: 7090062542896915292}
-  floatAmplitude: 0.25
-  floatFrequency: 1
   front: {fileID: 8151327503824775259}
   body: {fileID: 5443538302733290868}
+  floatAmplitude: 0.25
+  floatFrequency: 1
+  boostMultiplier: 1.5
+  boostDuration: 2
+  decayRate: 2
+--- !u!114 &7725208662896721609
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8425122092183398475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b5f390e4c9eec44ca6e5786d3eda98f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  colorHex: '#ffffff'

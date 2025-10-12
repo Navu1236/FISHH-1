@@ -9,6 +9,7 @@ TagManager:
   - SwordFish
   - CSmallFIsh
   - CSwordFish
+  - SmallPinkFish
   layers:
   - Default
   - TransparentFX
@@ -17,7 +18,7 @@ TagManager:
   - Water
   - UI
   - 
-  - 
+  - powerOrb
   - Boundary
   - Blob
   - Glow
@@ -25,8 +26,8 @@ TagManager:
   - Npc
   - 
   - smallFish
-  - 
-  - 
+  - smallPinkFish
+  - hammerFish
   - blobTrigger
   - 
   - 

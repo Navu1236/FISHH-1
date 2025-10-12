@@ -8,6 +8,7 @@ public class ShapeShift : MonoBehaviour
     public GameObject currentCreature;
     public GameObject smallFishPrefab;
     public GameObject swordFishPrefab;
+    public GameObject pinkFishPrefab;
 
     [Header("Camera & Timer")]
     public CinemachineCamera virtualCamera;
@@ -34,6 +35,11 @@ public class ShapeShift : MonoBehaviour
             {
                 ShiftToCreature(swordFishPrefab, spawnPos);
                 timer.remainingTime = 5;
+            }
+            else if (creatureTag == "SmallPinkFish")
+            {
+                ShiftToCreature(pinkFishPrefab, spawnPos);
+                timer.remainingTime = 10;
             }
         }
 

@@ -10,7 +10,7 @@ public class ThornZone : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         // Check if the object is on the "Blob" layer
-        if (other.gameObject.layer == LayerMask.NameToLayer("Blob") || other.gameObject.layer == LayerMask.NameToLayer("smallFish"))
+        if (other.gameObject.layer == LayerMask.NameToLayer("Blob") || other.gameObject.layer == LayerMask.NameToLayer("smallFish") || other.gameObject.layer == LayerMask.NameToLayer("smallPinkFish"))
         {
             StartCoroutine(HandleDeath());
         }
